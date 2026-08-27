@@ -1,0 +1,604 @@
+Claro. Aqui está o index.html completo, sem os comentários //:
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exercícios de Decisão</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f2f2;
+            color: #222;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #24292f;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #ccc;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .menu button {
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            font-size: 15px;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .menu button:hover {
+            transform: translateY(-3px);
+            background: #0969da;
+            color: white;
+        }
+
+        .numero {
+            font-weight: bold;
+            color: #0969da;
+        }
+
+        .menu button:hover .numero {
+            color: white;
+        }
+
+        #programa {
+            display: none;
+            background: white;
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+        }
+
+        #programa h2 {
+            margin-bottom: 20px;
+            color: #0969da;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .executar {
+            background: #2da44e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .voltar {
+            background: #6e7781;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ddf4e4;
+            border-left: 5px solid #2da44e;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Exercícios de Decisão</h1>
+    <p>Programas em JavaScript utilizando if, else e switch/case</p>
+</header>
+
+<div class="container">
+
+    <div class="menu" id="menu">
+
+        <button onclick="abrirPrograma(1)">
+            <span class="numero">01</span><br>
+            Verificar se o número é positivo
+        </button>
+
+        <button onclick="abrirPrograma(2)">
+            <span class="numero">02</span><br>
+            Verificar se o número é par
+        </button>
+
+        <button onclick="abrirPrograma(3)">
+            <span class="numero">03</span><br>
+            Verificar se o usuário é maior de idade
+        </button>
+
+        <button onclick="abrirPrograma(4)">
+            <span class="numero">04</span><br>
+            Verificar se dois números são iguais
+        </button>
+
+        <button onclick="abrirPrograma(5)">
+            <span class="numero">05</span><br>
+            Verificar se uma letra é vogal
+        </button>
+
+        <button onclick="abrirPrograma(6)">
+            <span class="numero">06</span><br>
+            Verificar se um número está entre 0 e 100
+        </button>
+
+        <button onclick="abrirPrograma(7)">
+            <span class="numero">07</span><br>
+            Verificar se um número é múltiplo de 3
+        </button>
+
+        <button onclick="abrirPrograma(8)">
+            <span class="numero">08</span><br>
+            Verificar se um número é negativo
+        </button>
+
+        <button onclick="abrirPrograma(9)">
+            <span class="numero">09</span><br>
+            Verificar se uma senha está correta
+        </button>
+
+        <button onclick="abrirPrograma(10)">
+            <span class="numero">10</span><br>
+            Verificar se um ano é bissexto
+        </button>
+
+        <button onclick="abrirPrograma(11)">
+            <span class="numero">11</span><br>
+            Verificar se um número é maior que outro
+        </button>
+
+        <button onclick="abrirPrograma(12)">
+            <span class="numero">12</span><br>
+            Verificar se um aluno foi aprovado
+        </button>
+
+    </div>
+
+    <div id="programa">
+
+        <h2 id="titulo"></h2>
+
+        <div id="campos"></div>
+
+        <div class="botoes">
+            <button class="executar" onclick="executarPrograma()">
+                Executar
+            </button>
+
+            <button class="voltar" onclick="voltarMenu()">
+                Voltar ao menu
+            </button>
+        </div>
+
+        <div class="resultado" id="resultado"></div>
+
+    </div>
+
+</div>
+
+<footer>
+    Exercícios de programação em JavaScript
+</footer>
+
+<script>
+
+let programaAtual = 0;
+
+function abrirPrograma(numero) {
+
+    programaAtual = numero;
+
+    const menu = document.getElementById("menu");
+    const programa = document.getElementById("programa");
+    const titulo = document.getElementById("titulo");
+    const campos = document.getElementById("campos");
+    const resultado = document.getElementById("resultado");
+
+    menu.style.display = "none";
+    programa.style.display = "block";
+
+    resultado.style.display = "none";
+    resultado.innerHTML = "";
+
+    campos.innerHTML = "";
+
+    switch(numero) {
+
+        case 1:
+            titulo.innerHTML = "01 - Verificar se o número é positivo";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Número:</label>
+                    <input type="number" id="numero">
+                </div>
+            `;
+            break;
+
+        case 2:
+            titulo.innerHTML = "02 - Verificar se o número é par";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Número:</label>
+                    <input type="number" id="numero">
+                </div>
+            `;
+            break;
+
+        case 3:
+            titulo.innerHTML = "03 - Verificar se o usuário é maior de idade";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Idade:</label>
+                    <input type="number" id="idade">
+                </div>
+            `;
+            break;
+
+        case 4:
+            titulo.innerHTML = "04 - Verificar se dois números são iguais";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Primeiro número:</label>
+                    <input type="number" id="a">
+                </div>
+
+                <div class="campo">
+                    <label>Segundo número:</label>
+                    <input type="number" id="b">
+                </div>
+            `;
+            break;
+
+        case 5:
+            titulo.innerHTML = "05 - Verificar se uma letra é vogal";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Letra:</label>
+                    <input type="text" id="letra" maxlength="1">
+                </div>
+            `;
+            break;
+
+        case 6:
+            titulo.innerHTML = "06 - Verificar se um número está entre 0 e 100";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Número:</label>
+                    <input type="number" id="numero">
+                </div>
+            `;
+            break;
+
+        case 7:
+            titulo.innerHTML = "07 - Verificar se um número é múltiplo de 3";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Número:</label>
+                    <input type="number" id="numero">
+                </div>
+            `;
+            break;
+
+        case 8:
+            titulo.innerHTML = "08 - Verificar se um número é negativo";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Número:</label>
+                    <input type="number" id="numero">
+                </div>
+            `;
+            break;
+
+        case 9:
+            titulo.innerHTML = "09 - Verificar se uma senha está correta";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Senha:</label>
+                    <input type="password" id="senha">
+                </div>
+            `;
+            break;
+
+        case 10:
+            titulo.innerHTML = "10 - Verificar se um ano é bissexto";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Ano:</label>
+                    <input type="number" id="ano">
+                </div>
+            `;
+            break;
+
+        case 11:
+            titulo.innerHTML = "11 - Verificar se um número é maior que outro";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Primeiro número:</label>
+                    <input type="number" id="x">
+                </div>
+
+                <div class="campo">
+                    <label>Segundo número:</label>
+                    <input type="number" id="y">
+                </div>
+            `;
+            break;
+
+        case 12:
+            titulo.innerHTML = "12 - Verificar se um aluno foi aprovado";
+
+            campos.innerHTML = `
+                <div class="campo">
+                    <label>Nota:</label>
+                    <input type="number" id="nota" step="0.1" min="0" max="10">
+                </div>
+            `;
+            break;
+    }
+}
+
+function executarPrograma() {
+
+    const resultado = document.getElementById("resultado");
+
+    let mensagem = "";
+
+    switch(programaAtual) {
+
+        case 1: {
+            const numero = Number(document.getElementById("numero").value);
+
+            if (numero > 0) {
+                mensagem = "O número é positivo.";
+            } else {
+                mensagem = "O número não é positivo.";
+            }
+
+            break;
+        }
+
+        case 2: {
+            const numero = Number(document.getElementById("numero").value);
+
+            if (numero % 2 === 0) {
+                mensagem = "O número é par.";
+            } else {
+                mensagem = "O número é ímpar.";
+            }
+
+            break;
+        }
+
+        case 3: {
+            const idade = Number(document.getElementById("idade").value);
+
+            if (idade >= 18) {
+                mensagem = "Maior de idade.";
+            } else {
+                mensagem = "Menor de idade.";
+            }
+
+            break;
+        }
+
+        case 4: {
+            const a = Number(document.getElementById("a").value);
+            const b = Number(document.getElementById("b").value);
+
+            if (a === b) {
+                mensagem = "Os números são iguais.";
+            } else {
+                mensagem = "Os números são diferentes.";
+            }
+
+            break;
+        }
+
+        case 5: {
+            const letra = document.getElementById("letra").value.toLowerCase();
+
+            if (
+                letra === "a" ||
+                letra === "e" ||
+                letra === "i" ||
+                letra === "o" ||
+                letra === "u"
+            ) {
+                mensagem = "É uma vogal.";
+            } else {
+                mensagem = "Não é uma vogal.";
+            }
+
+            break;
+        }
+
+        case 6: {
+            const numero = Number(document.getElementById("numero").value);
+
+            if (numero >= 0 && numero <= 100) {
+                mensagem = "Número entre 0 e 100.";
+            } else {
+                mensagem = "Número fora do intervalo.";
+            }
+
+            break;
+        }
+
+        case 7: {
+            const numero = Number(document.getElementById("numero").value);
+
+            if (numero % 3 === 0) {
+                mensagem = "É múltiplo de 3.";
+            } else {
+                mensagem = "Não é múltiplo de 3.";
+            }
+
+            break;
+        }
+
+        case 8: {
+            const numero = Number(document.getElementById("numero").value);
+
+            if (numero < 0) {
+                mensagem = "Número negativo.";
+            } else {
+                mensagem = "O número não é negativo.";
+            }
+
+            break;
+        }
+
+        case 9: {
+            const senha = document.getElementById("senha").value;
+
+            if (senha === "1234") {
+                mensagem = "Senha correta.";
+            } else {
+                mensagem = "Senha incorreta.";
+            }
+
+            break;
+        }
+
+        case 10: {
+            const ano = Number(document.getElementById("ano").value);
+
+            if (
+                (ano % 4 === 0 && ano % 100 !== 0) ||
+                ano % 400 === 0
+            ) {
+                mensagem = "Ano bissexto.";
+            } else {
+                mensagem = "Não é um ano bissexto.";
+            }
+
+            break;
+        }
+
+        case 11: {
+            const x = Number(document.getElementById("x").value);
+            const y = Number(document.getElementById("y").value);
+
+            if (x > y) {
+                mensagem = "x é maior que y.";
+            } else if (y > x) {
+                mensagem = "y é maior que x.";
+            } else {
+                mensagem = "Os números são iguais.";
+            }
+
+            break;
+        }
+
+        case 12: {
+            const nota = Number(document.getElementById("nota").value);
+
+            if (nota >= 6.0) {
+                mensagem = "Aluno aprovado.";
+            } else {
+                mensagem = "Aluno reprovado.";
+            }
+
+            break;
+        }
+    }
+
+    resultado.innerHTML = mensagem;
+    resultado.style.display = "block";
+}
+
+function voltarMenu() {
+
+    document.getElementById("programa").style.display = "none";
+
+    document.getElementById("menu").style.display = "grid";
+
+    programaAtual = 0;
+}
+
+</script>
+
+</body>
+</html>
